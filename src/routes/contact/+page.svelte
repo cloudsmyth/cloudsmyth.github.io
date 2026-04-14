@@ -5,7 +5,7 @@
 	import { Textarea } from '$lib/components/ui/textarea';
 	import { toast } from 'svelte-sonner';
 	import { Mail, Send, User, MessageSquare } from 'lucide-svelte';
-	import { PUBLIC_API_URL } from '$env/static/public';
+	import { submitContactForm } from '$lib/api';
 
 	type FormData = {
 		name: string;
@@ -34,35 +34,21 @@
 		isSubmitting = true;
 
 		try {
-			const response = await fetch(PUBLIC_API_URL + '/api/contact', {
-				method: 'POST',
-				headers: {
-					'Content-Type': 'application/json'
-				},
-				body: JSON.stringify(formData)
-			});
-
-			const result = await response.json();
-
-			if (response.ok) {
-				toast.success('Message sent successfully!');
-				formData = {
-					name: '',
-					email: '',
-					subject: '',
-					message: ''
-				};
-			} else {
-				toast.error(result.error || 'Failed to send message. Please try again.');
-			}
+			await submitContactForm(formData);
+			toast.success('Message sent successfully!');
+			formData = { name: '', email: '', subject: '', message: '' };
 		} catch (error) {
-			toast.error('Failed to send message. Please try again.');
+			toast.error(error instanceof Error ? error.message : 'Failed to send message. Please try again.');
 			console.error('Form submission error:', error);
 		} finally {
 			isSubmitting = false;
 		}
 	}
 </script>
+
+<svelte:head>
+	<title>Contact | Spencer Smith</title>
+</svelte:head>
 
 <div class="container mx-auto max-w-2xl px-4 py-16">
 	<div class="space-y-8">

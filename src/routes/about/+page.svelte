@@ -4,6 +4,10 @@
 	const about = DATA.ABOUT;
 </script>
 
+<svelte:head>
+	<title>About | Spencer Smith</title>
+</svelte:head>
+
 <div class="grid w-[85%] place-self-center">
 	<div class="grid grid-cols-3 gap-4">
 		<h1 class="col-span-3 mb-4 place-self-center">Building Things, Learning Always</h1>

@@ -1,4 +1,4 @@
-const PUBLIC_API_URL = import.meta.env.PUBLIC_ENV_URL as string;
+import { PUBLIC_API_URL } from '$env/static/public';
 
 export interface ContactFormData {
 	name: string;
@@ -10,7 +10,7 @@ export interface ContactFormData {
 export interface ContactResponse {
 	success?: boolean;
 	error?: string;
-	meassge?: string;
+	message?: string;
 }
 
 export async function submitContactForm(data: ContactFormData): Promise<ContactResponse> {

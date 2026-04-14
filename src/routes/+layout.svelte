@@ -15,7 +15,7 @@
 		<slot />
 	</main>
 	<div class="grid w-full place-self-center">
-		<Footer job={DATA.PERSONAL} />
+		<Footer job={DATA.PERSONAL} contact={DATA.CONTACT} />
 	</div>
 </div>
 

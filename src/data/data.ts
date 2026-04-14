@@ -4,7 +4,7 @@ const PERSONAL = {
 	last_name: 'Smith',
 	role: 'Software Engineer | Full Stack Developer',
 	intro:
-		'Welcome to my protfolio website! I made this site using Sveltekit and have taken insipration from some other super ' +
+		'Welcome to my portfolio website! I made this site using Sveltekit and have taken inspiration from some other super ' +
 		'talented folks around the internet. Here, you can learn a little more about me ...' +
 		'Click on the button below to check some TUIs I have built right from your web browser!',
 	location: 'Seattle, Washington'
@@ -56,7 +56,7 @@ const SKILLS = {
 
 const CONTACT = {
 	email: 'smith.spence13@gmail.com',
-	github: 'https://github.com/cloudsmyth',
+	github: 'https://github.com/electricsmith',
 	linkedin: 'https://www.linkedin.com/in/spencer-alan-smith'
 };
 
@@ -88,11 +88,43 @@ const NAVLIST = [
 	}
 ];
 
+const PROJECTS = [
+	{
+		slug: 'rag-system',
+		caseStudy: true,
+		title: 'Document Intelligence System',
+		description: 'AI augmented data retrieval system',
+		brief:
+			'A production RAG system for financial document processing. Focus on efficient and repeatable outcomes for essential data.',
+		tech: ['Azure-Foundry', 'React', 'Java', 'Apache-Lucene']
+	},
+	{
+		slug: 'qa-system',
+		caseStudy: true,
+		title: 'Quality Assurance System',
+		description:
+			'A centralized quality control platform that aggregates loan data from multiple sources to streamline the QA phase of loan origination.',
+		brief:
+			'Software designed to centralize data points from different sources to assist in the quality control phase of loan origination.',
+		tech: ['React', 'Java', 'SOAP']
+	},
+	{
+		slug: 'card-search',
+		caseStudy: true,
+		title: 'Terminal Card Search Program',
+		description: 'Terminal based program to search for detailed information on trading cards',
+		brief:
+			'A simple to use TUI for the terminal enthusiast to search for hobby cards and games like Magic: The Gathering.',
+		tech: ['Golang', 'Bubble-Tea', 'REST-Api']
+	}
+];
+
 const DATA = {
 	ABOUT,
 	CONTACT,
 	NAVLIST,
 	PERSONAL,
+	PROJECTS,
 	SKILLS
 };
 

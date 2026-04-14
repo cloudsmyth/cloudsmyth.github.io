@@ -1,16 +1,21 @@
 <script lang="ts">
+	import { Badge } from '$lib/components/ui/badge';
 	import type { PageData } from './$types';
 
 	export let data: PageData;
 </script>
 
+<svelte:head>
+	<title>{data.metadata.title} | Spencer Smith</title>
+</svelte:head>
+
 <article class="mx-auto grid w-[70%]">
 	<header>
 		<h1 id="title">{data.metadata.title}</h1>
 		<p id="description">{data.metadata.description}</p>
-		<div id="tech-stack">
+		<div id="tech-stack" class="flex flex-wrap gap-1.5 mt-2">
 			{#each data.metadata.tech as tech}
-				<span class="mr-0.5 block rounded-md bg-gray-300 p-0.5">{tech}</span>
+				<Badge variant="secondary">{tech}</Badge>
 			{/each}
 		</div>
 	</header>
@@ -26,20 +31,20 @@
 		font-weight: 700;
 		margin-bottom: 0.5rem;
 		margin-top: 1rem;
-		color: #111827;
+		color: var(--foreground);
 	}
 
 	.markdown :global(h3) {
 		font-size: 1.5rem;
 		font-weight: 600;
 		margin-bottom: 0.75rem;
-		color: #1f2937;
+		color: var(--foreground);
 	}
 
 	.markdown :global(p) {
 		line-height: 1.75;
 		margin-bottom: 1.2rem;
-		color: #374151;
+		color: var(--muted-foreground);
 		font-size: 1.0625rem;
 	}
 
@@ -52,7 +57,7 @@
 	.markdown :global(li) {
 		margin-bottom: 0.5rem;
 		line-height: 1.75;
-		color: #374151;
+		color: var(--muted-foreground);
 	}
 
 	.markdown :global(ul) {
@@ -61,11 +66,12 @@
 
 	.markdown :global(strong) {
 		font-weight: 600;
-		color: #111827;
+		color: var(--foreground);
 	}
 
 	.markdown :global(code) {
-		background: #f3f4f6;
+		background: var(--muted);
+		color: var(--primary);
 		padding: 0.125rem 0.375rem;
 		border-radius: 0.25rem;
 		font-size: 0.875em;

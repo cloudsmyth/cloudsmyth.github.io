@@ -223,6 +223,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Terminal | Spencer Smith</title>
+</svelte:head>
+
 <div class="grid w-[80%] grid-rows-[auto_1fr] place-self-center">
 	<div class="border-b bg-muted/40 px-4 py-3">
 		<div class="grid grid-cols-[1fr_auto] items-center gap-4">
